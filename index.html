@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Casino JACKPOT</title>
+  <style>
+    :root {
+      --gold: #ffd700;
+      --dark-overlay: rgba(0, 0, 0, 0.65);
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+      background:
+        var(--dark-overlay)
+        url('https://images.unsplash.com/photo-1601042327302-08f25b6f7bcf?auto=format&fit=crop&w=1470&q=80') no-repeat center/cover;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      position: relative;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: var(--dark-overlay);
+      z-index: 0;
+      pointer-events: none;
+    }
+    nav {
+      background: rgba(17,17,17,0.85);
+      border-bottom: 3px solid var(--gold);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      letter-spacing: 1px;
+      backdrop-filter: saturate(180%) blur(10px);
+      position: relative;
+      z-index: 10;
+    }
+    nav a.logo {
+      color: var(--gold);
+      font-size: 1.8rem;
+      text-decoration: none;
+      text-shadow: 0 0 8px var(--gold);
+      transition: text-shadow 0.4s ease;
+    }
+    nav a.logo:hover {
+      text-shadow: 0 0 15px var(--gold), 0 0 25px #ffd700;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 5px 10px;
+      border-radius: 6px;
+      transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.4s ease;
+      position: relative;
+      z-index: 10;
+      cursor: pointer;
+    }
+    nav ul li a:hover,
+    nav ul li a.active {
+      background: var(--gold);
+      color: #111;
+      box-shadow: 0 0 12px var(--gold);
+    }
+
+    .banner {
+      margin: 30px auto 20px;
+      width: 90%;
+      max-width: 1100px;
+      height: 350px;
+      border-radius: 20px;
+      box-shadow: 0 0 25px 6px var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      text-align: center;
+      font-size: 3.2rem;
+      font-weight: 900;
+      letter-spacing: 0.15em;
+      font-family: 'Arial Black', Gadget, sans-serif;
+      text-shadow:
+        0 0 5px #ffd700,
+        0 0 10px #ffbf00,
+        0 0 15px #ffbf00,
+        0 0 20px #ffa500,
+        0 0 30px #ff8c00,
+        0 0 40px #ff8c00;
+      animation: glow 4s ease-in-out infinite alternate;
+      position: relative;
+      z-index: 10;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .banner small {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-top: 10px;
+      color: #ffdd33;
+      text-shadow: 0 0 6px #ffdd33;
+    }
+    @keyframes glow {
+      from {
+        text-shadow:
+          0 0 5px #ffd700,
+          0 0 10px #ffbf00,
+          0 0 15px #ffbf00,
+          0 0 20px #ffa500,
+          0 0 30px #ff8c00,
+          0 0 40px #ff8c00;
+      }
+      to {
+        text-shadow:
+          0 0 10px #fff8b8,
+          0 0 25px #ffdb5f,
+          0 0 35px #ffd750,
+          0 0 40px #ffca3d,
+          0 0 50px #ffb800,
+          0 0 60px #ffa500;
+      }
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Новый блок приветствия */
+    .hero {
+      width: 90%;
+      max-width: 800px;
+      text-align: center;
+      margin: 0 auto 50px;
+      padding-top: 120px;
+      color: var(--gold);
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-shadow: 0 0 8px #ffd700;
+      user-select: none;
+      position: relative;
+      z-index: 10;
+    }
+    .hero p {
+      font-size: 18px;
+      margin-top: 14px;
+      font-weight: 600;
+      text-shadow: 0 0 6px #ffbf00;
+    }
+
+    .slot-machine {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin: 30px 0 35px;
+      user-select: none;
+      cursor: default;
+    }
+    .reel {
+      width: 90px;
+      height: 90px;
+      background: rgba(0, 0, 0, 0.7);
+      border-radius: 18px;
+      border: 3px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      color: var(--gold);
+      box-shadow:
+        inset 0 0 20px #ffbf00,
+        0 0 15px #ffbf00;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .reel:hover {
+      transform: scale(1.2);
+      box-shadow:
+        inset 0 0 35px #ffd700,
+        0 0 40px #ffbf00;
+    }
+
+    .spin-btn {
+      background: linear-gradient(145deg, #ffb700, #d48f00);
+      border: none;
+      padding: 14px 50px;
+      border-radius: 35px;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #111;
+      cursor: pointer;
+      box-shadow: 0 0 25px #ffbb00;
+      transition: background-color 0.25s ease, transform 0.3s ease, box-shadow 0.4s ease;
+      animation: pulse 2.5s infinite ease-in-out;
+      display: block;
+      margin: 0 auto 60px;
+      user-select: none;
+      position: relative;
+      z-index: 10;
+    }
+    .spin-btn:hover {
+      background: linear-gradient(145deg, #ffd700, #ffaa00);
+      transform: scale(1.15);
+      box-shadow: 0 0 45px #ffdd33;
+      animation-play-state: paused;
+    }
+    @keyframes pulse {
+      0%, 100% {
+        box-shadow: 0 0 25px #ffbb00;
+      }
+      50% {
+        box-shadow: 0 0 40px #ffd933;
+      }
+    }
+
+    .games-section {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+    .game-card {
+      background: rgba(31, 31, 31, 0.9);
+      border-radius: 20px;
+      width: 250px;
+      padding: 20px;
+      box-shadow: 0 0 15px 3px rgba(255, 215, 0, 0.7);
+      text-align: center;
+      color: var(--gold);
+      cursor: pointer;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      user-select: none;
+      backdrop-filter: saturate(180%) blur(8px);
+      position: relative;
+      z-index: 10;
+    }
+    .game-card:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 30px 7px var(--gold);
+      z-index: 15;
+    }
+    .game-icon {
+      font-size: 5rem;
+      margin-bottom: 15px;
+      text-shadow: 0 0 12px #ffcc00;
+    }
+    .game-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+    .game-card[data-tooltip]::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: 110%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: #111;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      border-radius: 6px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      box-shadow: 0 0 8px #ffc107;
+      z-index: 20;
+    }
+    .game-card:hover::after {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .registration-section {
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto 60px;
+      background: rgba(34, 34, 34, 0.85);
+      padding: 30px 25px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px 3px var(--gold);
+      color: var(--gold);
+      backdrop-filter: saturate(180%) blur(10px);
+      position: relative;
+      z-index: 10;
+    }
+    .registration-section h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+    .registration-section form label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .registration-section form input {
+      width: 100%;
+      padding: 10px 15px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+      outline: none;
+      transition: box-shadow 0.3s ease;
+      background: #111;
+      color: var(--gold);
+    }
+    .registration-section form input::placeholder {
+      color: #ccaa00aa;
+    }
+    .registration-section form input:focus {
+      box-shadow: 0 0 12px var(--gold);
+    }
+    .registration-section form button {
+      width: 100%;
+      padding: 14px;
+      background: var(--gold);
+      border: none;
+      border-radius: 12px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #111;
+      cursor: pointer;
+      box-shadow: 0 0 12px #ffdb58;
+      transition: background-color 0.3s ease;
+    }
+    .registration-section form button:hover {
+      background-color: #ffea5c;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 10px;
+      background: rgba(17, 17, 17, 0.85);
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      box-shadow: inset 0 1px 4px var(--gold);
+      user-select: none;
+      backdrop-filter: saturate(180%) blur(10px);
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Модальное окно с играми */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+    }
+    .modal-overlay.active {
+      display: flex;
+    }
+    .modal-content {
+      background: rgba(31,31,31,0.95);
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 90%;
+      max-height: 80%;
+      overflow-y: auto;
+      box-shadow: 0 0 40px 8px var(--gold);
+      position: relative;
+    }
+    .modal-close-btn {
+      position: absolute;
+      top: 12px;
+      right: 20px;
+      font-size: 2rem;
+      color: var(--gold);
+      cursor: pointer;
+      user-select: none;
+      background: transparent;
+      border: none;
+      line-height: 1;
+    }
+
+    @media (max-width: 760px) {
+      nav ul {
+        gap: 15px;
+      }
+      nav ul li a {
+        font-size: 1rem;
+        padding: 4px 8px;
+      }
+      .banner {
+        font-size: 2.4rem;
+        height: 250px;
+      }
+      .container {
+        padding: 0 10px;
+      }
+      .games-section {
+        flex-direction: column;
+        align-items: center;
+      }
+      .game-card {
+        width: 80%;
+      }
+      .slot-machine {
+        gap: 15px;
+      }
+      .reel {
+        width: 70px;
+        height: 70px;
+        font-size: 2.5rem;
+      }
+      .spin-btn {
+        font-size: 1.4rem;
+        padding: 12px 40px;
+      }
+      .registration-section {
+        width: 90%;
+        padding: 25px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#" class="logo" data-tooltip="Главная">Casino JACKPOT</a>
+    <ul>
+      <li><a href="#" data-tooltip="Игры казино">Игры</a></li>
+      <li><a href="#" data-tooltip="Наши услуги">Услуги</a></li>
+      <li><a href="#" data-tooltip="О нас">О себе</a></li>
+      <li><a href="#" data-tooltip="Связаться с нами">Контакты</a></li>
+      <li><a href="#" data-tooltip="Регистрация">Регистрация</a></li>
+    </ul>
+  </nav>
+
+  <div class="banner" aria-label="Casino JACKPOT Banner">
+    CASINO JACKPOT
+    <small>Ваше лучшее казино онлайн</small>
+  </div>
+
+  <section class="hero" aria-label="Приветствие">
+    Добро пожаловать в мир удачи!
+    <p>Регистрируйтесь, играйте и выигрывайте прямо сейчас!</p>
+
+    <div class="slot-machine" role="list" aria-label="Слот машина приветствия">
+      <div class="reel" id="heroReel1" role="listitem" aria-label="Символ слота">🍒</div>
+      <div class="reel" id="heroReel2" role="listitem" aria-label="Символ слота">🍋</div>
+      <div class="reel" id="heroReel3" role="listitem" aria-label="Символ слота">🍊</div>
+    </div>
+
+    <button class="spin-btn" aria-label="Запустить слоты приветствия" onclick="spinHero()">SPIN</button>
+  </section>
+
+  <div class="container">
+    <div class="timer" aria-live="polite" aria-atomic="true" user-select="none" style="font-weight:700; font-size:1.7rem; margin-bottom: 40px; text-align:center; color: var(--gold); text-shadow: 0 0 6px #ffb700;">
+      ⏳ До конца акции осталось: <span id="countdown">00:00:00</span>
+    </div>
+
+    <section class="registration-section" aria-label="Регистрация пользователя">
+      <h2>Регистрация</h2>
+      <form id="registrationForm" novalidate>
+        <label for="username">Имя</label>
+        <input type="text" id="username" name="username" placeholder="Введите имя" required />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="example@mail.com" required />
+
+        <label for="password">Пароль</label>
+        <input type="password" id="password" name="password" placeholder="Минимум 6 символов" required minlength="6" />
+
+        <button type="submit">Зарегистрироваться</button>
+      </form>
+    </section>
+  </div>
+
+  <!-- Модальное окно с играми -->
+  <div class="modal-overlay" id="gamesModal" aria-modal="true" role="dialog" aria-labelledby="gamesTitle" tabindex="-1">
+    <div class="modal-content">
+      <button class="modal-close-btn" id="closeGamesModal" aria-label="Закрыть окно игр">&times;</button>
+      <h2 id="gamesTitle" style="color: var(--gold); text-align: center; margin-bottom: 25px;">Популярные игры казино</h2>
+      <div class="games-section" aria-label="Список популярных игр">
+        <div class="game-card" data-tooltip="Слот-машина — крути барабаны и выигрывай!">
+          <div class="game-icon" aria-hidden="true">🎰</div>
+          <div class="game-title">Слоты</div>
+        </div>
+        <div class="game-card" data-tooltip="Рулетка — поставь на число или цвет, удачи!">
+          <div class="game-icon" aria-hidden="true">🎡</div>
+          <div class="game-title">Рулетка</div>
+        </div>
+        <div class="game-card" data-tooltip="Покер — играй с друзьями и побеждай!">
+          <div class="game-icon" aria-hidden="true">🃏</div>
+          <div class="game-title">Покер</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 Casino JACKPOT. Все права защищены.
+  </footer>
+
+  <script>
+    // Таймер обратного отсчёта (пример: 5 часов)
+    function startCountdown(duration, display) {
+      let timer = duration, hours, minutes, seconds;
+      setInterval(() => {
+        hours = Math.floor(timer / 3600);
+        minutes = Math.floor((timer % 3600) / 60);
+        seconds = timer % 60;
+
+        display.textContent =
+          (hours < 10 ? "0" : "") + hours + ":" +
+          (minutes < 10 ? "0" : "") + minutes + ":" +
+          (seconds < 10 ? "0" : "") + seconds;
+
+        if (--timer < 0) {
+          timer = 0;
+          display.textContent = "Акция окончена";
+        }
+      }, 1000);
+    }
+
+    window.onload = function() {
+      let fiveHours = 60 * 60 * 5; // 5 часов в секундах
+      let countdownDisplay = document.getElementById('countdown');
+      startCountdown(fiveHours, countdownDisplay);
+    };
+
+    // Слот машина в приветствии
+    const symbols = ['🍒','🍋','🍊','🍉','🍇','🍓','🔔','⭐','7️⃣'];
+    function spinHero() {
+      const reel1 = document.getElementById('heroReel1');
+      const reel2 = document.getElementById('heroReel2');
+      const reel3 = document.getElementById('heroReel3');
+
+      // Крутим быстро 20 раз с интервалом
+      let spins = 20;
+      let count = 0;
+      let interval = setInterval(() => {
+        reel1.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        reel2.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        reel3.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        count++;
+        if (count >= spins) {
+          clearInterval(interval);
+        }
+      }, 80);
+    }
+
+    // Модальное окно игры
+    const gamesModal = document.getElementById('gamesModal');
+    const closeBtn = document.getElementById('closeGamesModal');
+    // Пункт меню "Игры" (по тексту)
+    const gamesMenuLink = Array.from(document.querySelectorAll('nav ul li a'))
+      .find(el => el.textContent.trim().toLowerCase() === 'игры');
+
+    if (gamesMenuLink) {
+      gamesMenuLink.addEventListener('click', e => {
+        e.preventDefault();
+        gamesModal.classList.add('active');
+        gamesModal.focus();
+      });
+    }
+    closeBtn.addEventListener('click', () => {
+      gamesModal.classList.remove('active');
+    });
+    gamesModal.addEventListener('click', e => {
+      if (e.target === gamesModal) {
+        gamesModal.classList.remove('active');
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && gamesModal.classList.contains('active')) {
+        gamesModal.classList.remove('active');
+      }
+    });
+
+    // Простая валидация формы регистрации
+    const form = document.getElementById('registrationForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = form.username.value.trim();
+      const email = form.email.value.trim();
+      const password = form.password.value;
+
+      if (username.length < 2) {
+        alert('Пожалуйста, введите корректное имя.');
+        return;
+      }
+      if (!email.includes('@') || email.length < 5) {
+        alert('Пожалуйста, введите корректный email.');
+        return;
+      }
+      if (password.length < 6) {
+        alert('Пароль должен содержать минимум 6 символов.');
+        return;
+      }
+      alert(`Спасибо за регистрацию, ${username}!`);
+      form.reset();
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
